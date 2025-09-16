@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>My first Webiste!</title>
+</head>
+<body>
+
+  <h1>Fun Personality Quiz</h1>
+  <p>Answer the questions to see your personalized result!</p>
+
+  <div class="quiz-progress" id="quizProgress">
+    <!-- 15 dots for 15 steps -->
+    <span class="dot active"></span>
+    
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+
+  </div>
+
+  <form id="fragranceQuiz" class="quiz-form">
+    <!-- Step 1 -->
+    <div class="quiz-step active" data-step="1" data-bg="#dbeafe">
+      <p>What’s your favorite way to start the day?</p>
+      <button type="button" class="quiz-option">💩Take a poop</button>
+      <button type="button" class="quiz-option">🌅 Morning walk</button>
+      <button type="button" class="quiz-option">📖 Reading </button>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="quiz-step" data-step="2" data-bg="#dcfce7">
+      <p>Which snack can you never resist?</p>
+      <button type="button" class="quiz-option">🍫 Chocolate</button>
+      <button type="button" class="quiz-option">🍕 Pizza</button>
+      <button type="button" class="quiz-option">👩‍🦰Your Girlfriend</button>
+    </div>
+
+    
+    <!-- Step 3-->
+    <div class="quiz-step" data-step="4" data-bg="#fae8ff">
+      <p>Which place do you feel happiest?</p>
+      <button type="button" class="quiz-option">🏖️ Beach</button>
+      <button type="button" class="quiz-option">🌲 Forests</button>
+      <button type="button" class="quiz-option">🏙️ City </button>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="quiz-step" data-step="5" data-bg="#fee2e2">
+      <p>How do you relax after a long day?</p>
+      <button type="button" class="quiz-option">🎮 Gaming </button>
+      <button type="button" class="quiz-option">📺 Watching Horror movies</button>
+      <button type="button" class="quiz-option">🛋️ Listening to your girlfriend</button>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="quiz-step" data-step="6" data-bg="#ede9fe">
+      <p>What’s your favorite season?</p>
+      <button type="button" class="quiz-option">☀️ Summer</button>
+      <button type="button" class="quiz-option">🍂 Autumn</button>
+      <button type="button" class="quiz-option">❄️ Winter</button>
+    </div>
+    <!-- Step 6 -->
+    <div class="quiz-step" data-step="12" data-bg="#fce7f3">
+      <p>Which dessert could you never say no to?</p>
+      <button type="button" class="quiz-option">🍰 Cake</button>
+      <button type="button" class="quiz-option">🍦 Ass cream</button>
+      <button type="button" class="quiz-option">🍩 Donuts</button>
+    </div>
+
+
+  </form>
+
+  <!-- Result Box -->
+  <div id="quizResult" class="quiz-result" style="display:none;">
+    <div id="heartsContainer"></div>
+    <h1> Hehe!! You have been tricked into my love!</h1> 
+    <h2>🎉 I Wish you the Happiest Birthday, My Love! 🎉</h2>
+    <p>You are my favorite person in the world.  
+       Even though we’re miles apart, you’re and will always be in my heart.  
+       I Love you soo muchh 💕</p>
+       <button id="surpriseBtn" class="surprise-btn">Here is your surprise 🎁</button>
+  </div>
+  <div id="surpriseSection" class="surprise" style="display:none;">
+    <h2 id="countdownText"></h2>
+    <div class="cake">
+      <div class="plate"></div>
+      <div class="layer layer-bottom"></div>
+      <div class="layer layer-middle"></div>
+      <div class="layer layer-top"></div>
+      <div class="candle">
+        <div class="flame"></div>
+        <div class="smoke"></div>
+      </div>
+    </div>
+  </div>
+ 
+  
+  <script>
+    const steps = document.querySelectorAll('.quiz-step');
+    const dots = document.querySelectorAll('.quiz-progress .dot');
+    const resultBox = document.getElementById('quizResult');
+    const quizForm = document.getElementById('fragranceQuiz');
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    const surpriseSection = document.getElementById('surpriseSection');
+    const countdownText = document.getElementById('countdownText');
+    let currentStep = 0;
+    
+    // Quiz logic with dynamic background color
+    steps.forEach((step, index) => {
+      const options = step.querySelectorAll('.quiz-option');
+      options.forEach(opt => {
+        opt.addEventListener('click', () => {
+          // change body background color
+          const bg = opt.getAttribute('data-bg');
+          document.body.style.background = bg;
+    
+          step.classList.remove('active');
+          dots[index].classList.remove('active');
+          currentStep++;
+          if(currentStep < steps.length){
+            steps[currentStep].classList.add('active');
+            dots[currentStep].classList.add('active');
+          } else {
+            resultBox.style.display = 'block';
+            quizForm.style.display = 'none';
+          }
+        });
+      });
+    });
+    
+    // Surprise logic
+    surpriseBtn.addEventListener('click', () => {
+      resultBox.style.display = 'none';
+    
+      // background color cycle
+      let colors = ['#ffe4ec','#dbeafe','#fff9c4'];
+      let i = 0;
+      const bgInterval = setInterval(() => {
+        document.body.style.background = colors[i];
+        i++;
+        if(i >= colors.length) clearInterval(bgInterval);
+      }, 500);
+    
+      // show cake after color cycle
+      setTimeout(() => {
+        surpriseSection.style.display = 'block';
+        let count = 3;
+        countdownText.textContent = `Blow the candle in ${count}...`;
+        const timer = setInterval(() => {
+          count--;
+          if(count > 0){
+            countdownText.textContent = `Blow the candle in ${count}...`;
+          } else {
+            countdownText.textContent = "🎂 Make a wish 💫";
+            clearInterval(timer);
+    
+            // Flame extinguish
+            const flame = document.querySelector('.flame');
+            const smoke = document.querySelector('.smoke');
+            flame.classList.add('extinguish');
+            setTimeout(() => {
+              smoke.classList.add('puff');
+            }, 800);
+          }
+        }, 1000);
+      }, colors.length*500 + 200); // wait for background cycle
+    });
+    </script>
+</body>
+</html>

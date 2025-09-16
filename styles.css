@@ -1,0 +1,111 @@
+body {
+    font-family: "Poppins", sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    background: #fffdfd;
+    color: #333;
+  }
+  
+  /* Heading */
+  h1 {
+    margin-top: 20px;
+    font-size: 2rem;
+    color: #444;
+    animation: fadeIn 1.5s ease-in;
+  }
+  
+  p {
+    font-size: 1.1rem;
+    margin: 15px 0;
+  }
+  
+  /* Quiz progress dots */
+  .quiz-progress {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+    flex-wrap: wrap;
+  }
+  
+  .quiz-progress .dot {
+    height: 12px;
+    width: 12px;
+    margin: 5px;
+    background-color: #ddd;
+    border-radius: 50%;
+    display: inline-block;
+    transition: background 0.4s;
+  }
+  
+  .quiz-progress .dot.active {
+    background-color: #ff85c1;
+    transform: scale(1.2);
+  }
+  
+  /* Quiz steps */
+  .quiz-step {
+    display: none;
+    padding: 30px 20px;
+    border-radius: 12px;
+    margin: 0 auto;
+    max-width: 500px;
+    background: #f9f9f9;
+    animation: fadeIn 0.8s ease-in-out;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  }
+  
+  .quiz-step.active {
+    display: block;
+  }
+  
+  /* Buttons for options */
+  .quiz-option {
+    display: block;
+    margin: 12px auto;
+    padding: 12px 18px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 10px;
+    background: #ff85c1;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    width: 80%;
+    max-width: 300px;
+  }
+  
+  .quiz-option:hover {
+    background: #ff4fa0;
+    transform: scale(1.05);
+  }
+  
+  /* Result box */
+  .quiz-result {
+    padding: 40px 20px;
+    max-width: 550px;
+    margin: 30px auto;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #ffb6e1, #ffd6f4);
+    color: #333;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    animation: slideUp 1s ease-out;
+  }
+  
+  .quiz-result h2 {
+    color: #d63384;
+    margin-bottom: 15px;
+  }
+  
+  /* Animations */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
